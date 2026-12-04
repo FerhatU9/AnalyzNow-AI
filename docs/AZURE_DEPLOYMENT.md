@@ -1,6 +1,6 @@
 # Live AnalyzNow AI demonstration — Microsoft Azure
 
-This guide describes a **public synthetic-data-only portfolio website**, not a production forecasting or betting system.
+This guide describes a **future Azure-hosted Next.js + FastAPI synthetic-data demonstration**, not the existing live GitHub Pages showcase and not a production forecasting or betting system. The Pages site is already publicly accessible at https://ferhatu9.github.io/AnalyzNow-AI/; Azure has **not** been deployed or verified.
 
 The deployment reuses the existing tested Docker images. It does not connect to or migrate the developer's historical PostgreSQL database. No database, paid bookmaker key, external football-data download or real betting odds are needed for the public demonstration.
 
@@ -22,13 +22,12 @@ The script creates a dedicated resource group `rg-analyznow-demo` and one Contai
 
 The images must be publicly readable from GHCR. GitHub may create new container packages as private by default; change the **visibility of both generated packages** to public under your GitHub package settings only after checking the intended source and image content. This releases application images, not private account secrets.
 
-## Step 1 — Publish the tested image pair
+## Step 1 — Inspect the already published image pair
 
-1. Merge the approved deployment pull request into `main` only after checks pass.
-2. On GitHub, go to **Actions → Publish Demo Container Images → Run workflow**, selecting the `main` branch.
-3. Inspect the workflow results and copy the full `sha-XXXXXXXXXXXX` tag from the workflow summary. Both images share this exact source-revision tag.
-4. In the repository owner's GitHub **Packages** page, locate `analyznow-ai-api` and `analyznow-ai-web` and configure both packages as **Public**. Do not change the visibility of unrelated packages.
-5. From PowerShell with Docker Desktop running, confirm that both tagged images are anonymously readable with `docker manifest inspect` (the deployment script performs the same precheck).
+1. The developer already published and marked both GHCR images public. The verified matching package tag shown in GitHub was **`sha-2c70c5147db9`** for `ghcr.io/ferhatu9/analyznow-ai-api` and `ghcr.io/ferhatu9/analyznow-ai-web`. These images come from an earlier immutable source revision; later documentation-only commits do not automatically change their contents.
+2. Open the public GitHub Packages pages and verify **both** packages and this exact tag are still available.
+3. For an updated application image, manually run **Actions → Publish Demo Container Images → Run workflow** on `main` and use the new tag printed in the workflow summary. The workflow never deploys to Azure.
+4. The deployment script checks both image manifests; do not use a tag that hasn't been published for **both** packages.
 
 The workflow runs **only when manually requested**. It does not automatically deploy to Azure and does not introduce cloud credentials into GitHub Actions.
 
@@ -39,17 +38,19 @@ The workflow runs **only when manually requested**. It does not automatically de
 3. Set a monthly Azure cost budget and spending alerts in Azure Portal. Budget alerts **notify but do not automatically shut services off**.
 4. Review the script at `scripts/deploy_azure_demo.ps1` before running. It creates resources in **West Europe** by default; location and names are configurable.
 
-From the project root:
+From the **latest local `main` checkout** in the project root, after reviewing cost implications and the script:
 
 ```powershell
-.\scripts\deploy_azure_demo.ps1 -ImageTag "sha-REPLACE_WITH_12_COMMIT_CHARACTERS" -ApproveCloudCharges
+.\scripts\deploy_azure_demo.ps1 -ImageTag "sha-2c70c5147db9" -ApproveCloudCharges
 ```
+
+This is the previously published image tag, not a new source build. If you republish after code changes, use the new verified tag instead. Running the command creates billable Azure resources **only after the script also prompts you to type `DEPLOY`**. Do not run it during a repository audit or without explicit owner approval.
 
 Use the actual tag reported by GitHub Actions (a 12-character lowercase hexadecimal commit prefix). The script will show your selected subscription and require the exact word `DEPLOY` before provisioning.
 
 Azure must be able to pull both images anonymously. The script creates two Container Apps with their own CPU and memory limits, with **0–1 replicas** each, and then displays the public HTTPS website URL. If you have already deployed an app with the same name in the dedicated resource group, the script refuses to overwrite it. Do not rerun destructive cleanup commands to resolve errors.
 
-## Step 3 — Test the deployed site before publishing the link
+## Step 3 — Verify the actual Azure endpoint before mentioning it publicly
 
 Visit the HTTPS URL shown by the script. Allow the app to wake from idle and then verify:
 
