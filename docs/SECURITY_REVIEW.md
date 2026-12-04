@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-This checklist documents **verified security controls and remaining work**. A passing CI job does not constitute a penetration test or authorization for public deployment. This project targets a **public source-code portfolio** first, not an accessible production service.
+This checklist documents **verified security controls and remaining work**. A passing CI job does not constitute a penetration test or authorization for public deployment. The repository is **public**, and the GitHub Pages showcase is live using fictional data and browser-side code. The backend remains a locally demonstrated development service; Azure hosting has **not** been confirmed. This is not authorization for a publicly exposed production API.
 
 ## Dependency vulnerability checks
 
@@ -21,7 +21,7 @@ Both use live vulnerability databases, which means results may change without co
 - GitHub lists **12 current branches**; both `.env` at repository root and `frontend/.env.local` were checked for existence at each of those 12 branch tips. Neither file was tracked at those exact paths on any inspected branch. This is **not** a search of older commits or differently named secret files.
 - A GitHub commit search returned **86 commits** across the repository. A targeted inspection of the **14 newest commits** (including merge and documentation history) found no high-confidence private-key markers, recognizable GitHub/OpenAI/Google-style tokens or password-bearing PostgreSQL URLs in available added text lines. The binary PNG files have no text patches; their screenshot content was also reviewed visually.
 - The dependency/security workflow for screenshot PR #11 at head `873388e` passed its three jobs, including Gitleaks scanning of reachable Git history. The Python tests, frontend checks and synthetic full-stack smoke also passed. Automated scans cannot certify untracked local files, unreachable Git objects, account-specific provider credentials or the absence of arbitrary secrets.
-- **Owner declaration (2026-11-24):** The repository owner stated that they have **not** committed, pushed, or shared real API keys, passwords, access tokens, or private datasets in this GitHub repository, including material later removed. This is a statement from the owner, **not independently verifiable proof of all GitHub history**. It does not assess secrets in other accounts/services or unseen historical objects. Keep the repository private until the separate publication decision.
+- **Owner declaration (2026-11-24):** The repository owner stated that they have **not** committed, pushed, or shared real API keys, passwords, access tokens, or private datasets in this GitHub repository, including material later removed. This is a statement from the owner, **not independently verifiable proof of all GitHub history**. It does not assess secrets in other accounts/services or unseen historical objects. The publication decision has since been made; treat the residual audit caveats as ongoing risks rather than a pre-publication gate.
 
 - [ ] Examine every reachable branch and historical commit for accidental credentials, especially `.env`, `ODDS_API_KEY`, PostgreSQL passwords, cloud tokens, private keys and personal files.
 - [x] Gitleaks v8.30.1 passed on GitHub Actions on 2026-11-23 (run 45223539407). The job reported **46 commits scanned, ~854 KB, no leaks found**. This covers history reachable from fetched Git references only; it may miss unreachable objects from previous force pushes, GitHub-owned pull refs not fetched, and credentials outside the repository. A manual historical-data and sensitive-file inspection is still outstanding.
@@ -37,16 +37,16 @@ Both use live vulnerability databases, which means results may change without co
 
 - [ ] Protect `main` against deletion and force pushes; require passing `Python tests`, `Frontend checks`, `Full-stack synthetic demo`, and both dependency-audit jobs before merging.
 - [ ] Use pull requests for changes to `main` and keep unreviewed feature branches outside the release.
-- [ ] Keep the repository private until code, history, data rights and demonstration reviews have finished.
+- [x] Repository is public after the owner's publication decision. The independent Pages showcase uses only explicitly fictional data. Keep ongoing security and data-rights reviews open as listed above.
 
-**Branch protection status (2026-11-23):** The owner created a rule matching `main` in GitHub's Branch settings, but GitHub explicitly labels it **Not enforced** for this private personal repository. Do not treat it as an active enforcement control. The integration lacks administration permission to change it. Use voluntary pull requests and check successful CI while private; confirm enforcement after any future plan/visibility change, before relying on the rule.
+**Branch protection status:** In the November 2026 private-repository review, GitHub labeled the rule for `main` **Not enforced**. The repository is now public, but enforcement has not been reverified. Do **not** assume the rule is active; confirm its status in GitHub Settings → Rules before relying on it. Continue to require reviewed PRs and successful CI voluntarily.
 
 ## Network and market API
 
 - The current FastAPI service provides unauthenticated development routes.
 - The on-demand odds route consumes third-party provider quota, is not rate-limited and must not be exposed as a public internet API.
 - Current data is presented to a locally running dashboard. Provider data rights and the individual account plan must be checked before any public deployment or republication.
-- [ ] Add authentication/authorization, rate limiting, quotas, environment isolation and operational monitoring **before public hosting**. These are **not** requirements for publishing code alone.
+- [ ] Before any live real-data API hosting, evaluate authentication, rate limiting, quotas, environment isolation and operational monitoring. The planned Azure synthetic demonstration has a separate internal-only API, but Azure networking and public exposure must be inspected after deployment. None of these requirements are implied to be complete by a public Pages website.
 
 ## Licensing and attribution
 
