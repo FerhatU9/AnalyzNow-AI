@@ -26,11 +26,11 @@ flowchart TD
 
 The planned Azure Container Apps layout separates the public Next.js website from an internal-only FastAPI service in the same Container Apps environment. The API reads `data/synthetic_demo.csv` and runs with `ANALYZNOW_PUBLIC_DEMO=1` so bookmaker odds cannot be requested. No hosted PostgreSQL instance is needed. An explicit, manually approved GitHub Container Registry image publishing workflow produces fixed-source-revision images for cloud deployment. The proposed stack remains **unverified in Azure** until a real live URL and full HTTP demonstration are tested. See [Azure Deployment](AZURE_DEPLOYMENT.md).
 
-## Container demonstration (under integration verification)
+## Container demonstration (verified locally and in CI)
 
 A separate `compose.demo.yaml` starts a dedicated PostgreSQL database, a one-time guarded loader for the fictional CSV, a FastAPI service, and a Next.js server. The dashboard communicates with FastAPI using `http://api:9011`; FastAPI uses PostgreSQL's internal hostname `postgres:5432`. The database has its own Docker volume and does not share the historical-data Compose project's storage. API and UI endpoints bind to loopback ports 9011 and 3011. See [Container Deployment](CONTAINER_DEPLOYMENT.md).
 
-The production-hosting architecture is not implemented. Container integration will be marked verified only after real Docker build, startup and HTTP smoke checks pass.
+Container images, isolated PostgreSQL setup, health checks and the end-to-end synthetic HTTP smoke test passed in GitHub Actions and the developer's local Docker Desktop run in November 2026. This is local demo verification, not production hosting.
 
 ## Data model
 
@@ -47,7 +47,7 @@ The Python data access module requests only results with dates **strictly earlie
 - `GET /health` reports process status; it is not a full database or provider availability check.
 - `GET /v1/data-health` reports historical match coverage and freshness. The Next.js `/api/data-health` route forwards this information to the `/data-health` dashboard. This is an on-demand check, not automated monitoring.
 
-## Request diagnostics (under CI verification)
+## Request diagnostics (merged and CI-verified)
 
 FastAPI middleware generates a unique `X-Request-ID` on each response and writes a JSON access log with route template, HTTP method, status code and request duration. Request bodies, full URL paths, query strings, client-supplied IDs and credentials are never included in that event. Optional OpenTelemetry spans are exported only to the developer console when explicitly enabled; no remote collector is configured. See [API Observability](OBSERVABILITY.md).
 
