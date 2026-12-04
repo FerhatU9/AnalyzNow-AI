@@ -6,7 +6,7 @@ AnalyzNow AI is a football research application that turns historical match resu
 
 **GitHub Pages showcase:** The [interactive fictional-team forecasting website](https://ferhatu9.github.io/AnalyzNow-AI/) is designed to run entirely in your browser, independent of Python, FastAPI, PostgreSQL, or external services. **Live and verified on 2026-11-24:** The owner confirmed the public homepage, fictional team forecasts, probability visualizations, data integrity section and engineering section through browser screenshots. This is a static GitHub Pages demonstration, not the hosted Python backend. See [Website documentation](docs/website.md) for publishing and scope.
 
-**Status:** Working local research application under active development. Forecasting, database integration, the web dashboard, model diagnostics and Data Health have been exercised. The repository is intended as a **source-code engineering portfolio**, not a public forecasting service; no live application is deployed. Forecasts are not validated for betting or commercial decision-making.
+**Status:** Public, portfolio-ready source-code repository with a live **browser-only GitHub Pages showcase**. The full-stack FastAPI, PostgreSQL and Next.js application is locally verified using Docker; Azure hosting has been prepared but **not deployed**. The research forecasts have not been validated for betting or commercial decision-making.
 
 ## What the application does
 
@@ -23,7 +23,10 @@ AnalyzNow AI is a football research application that turns historical match resu
 | Bookmaker odds dashboard | Separate draft PR #5; not merged into `main`. Current bookmaker odds are not time-aligned with the historical forecasting models |
 | Model benchmarking and diagnostics | Elo, ensemble, probability calibration, clustered uncertainty intervals and split-season diagnostics merged via research PR #8; active forecast remains Poisson | 
 | Verified team news, RAG, LangGraph match analysis | Planned |
-| Public deployment, authentication and production monitoring | Not yet implemented |
+| Public browser-based showcase | Live on GitHub Pages with fictional data, independently verified against Python model calculations |
+| Full-stack Docker and browser tests | Verified in local Docker and GitHub Actions; four Playwright browser tests passed |
+| API diagnostics | Structured request logging and opt-in local OpenTelemetry; not hosted monitoring |
+| Azure-hosted full-stack deployment, authentication and production monitoring | Azure configuration prepared; cloud app is not deployed; production controls not implemented |
 
 The current Poisson model uses **historical final scores**, not a full expected-goals (xG) event dataset. Its numerical output is separate from bookmaker odds. No combined model or profitable betting edge has been established.
 
@@ -33,7 +36,7 @@ The current Poisson model uses **historical final scores**, not a full expected-
 - **Data:** PostgreSQL 17, Psycopg, SQL, Docker Compose, OpenFootball historical results.
 - **Frontend:** Next.js, React, TypeScript, Tailwind CSS.
 - **Market data:** The Odds API, bookmaker margin normalization and multi-bookmaker summaries.
-- **Engineering:** Git, GitHub Actions, full-stack Docker image and Compose configuration (pending container integration verification), documented source provenance and automated checks.
+- **Engineering:** Git, GitHub Actions, verified full-stack Docker images and Compose integration, Playwright Chromium browser tests, structured request logs and optional OpenTelemetry console spans.
 
 Refer to [System Architecture](docs/ARCHITECTURE.md), [Development Roadmap](docs/ROADMAP.md), [Model Quality](docs/MODEL_QUALITY.md), [Technical Research](docs/RESEARCH.md) and [Contribution Standards](CONTRIBUTING.md). Documentation is reviewed alongside each verified feature milestone; roadmap status is not changed until tests and evidence support it.
 
@@ -74,11 +77,11 @@ The isolated Docker environment passed both GitHub Actions integration checks an
 
 ## API observability
 
-FastAPI now adds a generated `X-Request-ID` response header and emits structured JSON access logs containing only HTTP method, matched route template, status, request ID and duration. Request bodies, credentials and URL parameters are excluded. Optional **OpenTelemetry** console spans are disabled by default; no cloud collector is configured. See [API Observability](docs/OBSERVABILITY.md). This addition is pending pull-request CI verification and does not imply production monitoring.
+FastAPI now adds a generated `X-Request-ID` response header and emits structured JSON access logs containing only HTTP method, matched route template, status, request ID and duration. Request bodies, credentials and URL parameters are excluded. Optional **OpenTelemetry** console spans are disabled by default; no cloud collector is configured. See [API Observability](docs/OBSERVABILITY.md). The middleware and regression tests passed CI and were merged in PR #16; this does not imply production monitoring.
 
 ## Browser end-to-end testing
 
-Four Playwright Chromium tests exercise the synthetic-data forecast, network failure handling, and dashboard navigation. All four passed locally on 2026-11-24 against the isolated Docker application. The dedicated GitHub Actions browser workflow must also pass before this feature is considered integrated. See [Browser Testing](docs/BROWSER_TESTING.md) for reproducible setup and its limitations.
+Four Playwright Chromium tests exercise the synthetic-data forecast, network failure handling, and dashboard navigation. All four passed locally on 2026-11-24 against the isolated Docker application. The dedicated GitHub Actions browser workflow passed and the feature was merged in PR #15. See [Browser Testing](docs/BROWSER_TESTING.md) for reproducible setup and its limitations.
 
 ## Local development (Windows)
 
