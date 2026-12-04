@@ -1,0 +1,39 @@
+name: Release Documentation Consistency
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "docs/ROADMAP.md"
+      - "docs/ARCHITECTURE.md"
+      - "docs/AZURE_DEPLOYMENT.md"
+      - "docs/website.md"
+      - "docs/index.html"
+      - "docs/assets/**"
+      - "scripts/verify_release_documentation.py"
+      - ".github/workflows/release-docs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "docs/ROADMAP.md"
+      - "docs/ARCHITECTURE.md"
+      - "docs/AZURE_DEPLOYMENT.md"
+      - "docs/website.md"
+      - "scripts/verify_release_documentation.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consistent-claims:
+    name: Verify portfolio deployment statements
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check release and website documentation
+        run: python scripts/verify_release_documentation.py
