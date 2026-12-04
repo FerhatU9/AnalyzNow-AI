@@ -2,6 +2,9 @@
 
 The goal of this checklist is a credible **public source-code portfolio**, not a public hosted forecasting service. Any checked item must have evidence. Do not claim production security, commercial data rights or accurate betting recommendations.
 
+
+**Publication caution:** Historical checkboxes below record the evidence available at the time, including earlier periods when the repository was private. Open review items are not silently considered complete because the source is now public. In particular, manual review of older/unreachable history, non-repository exposures, third-party account terms and future live-data releases remains a separate responsibility. The public GitHub Pages showcase uses fictional data; Azure full-stack hosting has not occurred.
+
 ## Verified in this development cycle
 
 - [x] Product naming, dependency manifests and source tree are consistently organized in the active repository.
@@ -17,7 +20,7 @@ The goal of this checklist is a credible **public source-code portfolio**, not a
 - [x] Developer-local browser evidence on 2026-11-24 for the updated forecast-transparency feature: Demo City vs Demo East at cutoff 2026-11-24 displayed 100 explicitly fictional historical matches, latest eligible match 2025-07-18, age 494 days, a warning for data older than 90 days, expected goals 1.57/1.00, and home/draw/away probabilities 50.6%/25.3%/24.1% (total 100%). These screenshots verify the working local UI; a separate local browser test also verified the unavailable-backend error state and subsequent recovery. An updated PR-specific clean-checkout browser test was not performed.
 - [x] Developer-local browser screenshot on 2026-11-24 confirms the `/data-health` page renders the synthetic dataset label, 100 completed historical matches, latest match 2025-07-18, age 494 days, 90-day threshold, outdated-data status and an explicit limitation about predictive accuracy. The frontend and backend were running locally; automated CI covers the synthetic full-stack demo, but this particular browser state was not reproduced on a fresh checkout.
 
-## Required before public visibility
+## Public repository — completed milestones and residual reviews
 
 - [x] README includes two authentic application screenshots via merged PR #11; the GitHub Actions Python/frontend/demo and all three security jobs passed at PR #11 head `873388e`.
 - [x] Checked that root `.env` and `frontend/.env.local` were absent at those paths on all 12 current branch tips. A targeted review of 14 recent commits' changed text found no recognizable token or private-key markers. Earlier reachable-history and Gitleaks reviews are documented separately; neither proves arbitrary historical secrets are absent.
@@ -40,7 +43,7 @@ The goal of this checklist is a credible **public source-code portfolio**, not a
 - [x] Validate a clean checkout in an **isolated local folder** without relying on the existing PostgreSQL volume or API provider credentials. Both services ran against the synthetic CSV after a fresh Python/npm dependency installation; the independently run `verify_demo.py` script passed. A second physical machine has **not** been tested.
 - [x] PRs #8 and #9 are merged into `main`; this release-documentation review reconciles their feature descriptions and testing evidence. Verify the final README after the documentation PR is merged.
 - [x] PR #9 was reviewed and merged into `main` as `9622f8b` after all six CI/security checks passed and local browser checks confirmed the freshness warning. PR #5 remains an unrelated draft outside this initial release feature scope.
-- [ ] Review GitHub repository description, pinned topics, license and issue/reporting expectations. Authentic forecast-freshness and Data Health screenshots have **been committed and merged** via PR #11, with their links included in the README; repository metadata review remains incomplete.
+- [x] Repository is public, README contains authentic forecast-freshness and Data Health screenshots (PR #11), and a working interactive GitHub Pages showcase is linked from GitHub About. License is present. GitHub Topics and issue/reporting expectations should be reviewed periodically.
 
 ## Product limitations to disclose
 
@@ -52,8 +55,8 @@ The goal of this checklist is a credible **public source-code portfolio**, not a
 
 ## Readiness decision
 
-**Current decision: private; screenshot and application integration complete, but public portfolio approval remains pending the credential/history and repository-presentation gates above.**
+**Current decision: public portfolio-ready source repository.** The owner made the repository public and confirmed the interactive GitHub Pages showcase works in the browser in November 2026. Docker PR #14, Playwright PR #15, observability PR #16, Azure preparation PR #17, Pages website PR #18 and live publication documentation PR #19 are merged. **This does not mean the backend is hosted in Azure or production-ready.**
 
 Latest verified PR #9 head `9208e70` (2026-11-24): all six CI/security jobs passed, including Python tests, frontend lint/build, full-stack synthetic demo, Python/npm audits and Gitleaks. PR #9 merged as `9622f8b`. Confirm CI for the subsequent release-documentation pull request separately.
 
-PR #8 is merged into `main`, including Elo research and the Model Quality page. The **2025/26 held-out** and **2024/25 exploratory** research summaries were reproduced from fresh source downloads on 2026-11-24, with local snapshot-integrity checks completed. A separate synthetic browser walkthrough verified forecasting and Model Quality. Additional developer-local screenshots verified PR #9's forecast freshness warning, its `/data-health` page, a backend-unavailable error state and successful recovery. PR #9 was reviewed and merged. Manual security/data-rights checks and public-source presentation remain open. PR #5 remains a separate draft and is not required for the initial code-only portfolio release.
+PR #8 is merged into `main`, including Elo research and the Model Quality page. The **2025/26 held-out** and **2024/25 exploratory** research summaries were reproduced from fresh source downloads on 2026-11-24, with local snapshot-integrity checks completed. A separate synthetic browser walkthrough verified forecasting and Model Quality. Additional developer-local screenshots verified PR #9's forecast freshness warning, its `/data-health` page, a backend-unavailable error state and successful recovery. PR #9 was reviewed and merged. Residual security/data-rights reviews remain relevant **after publication**. PR #5 remains a separate draft and is not required for the published forecasting-focused showcase.
